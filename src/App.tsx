@@ -1,12 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { 
-  ChevronLeft, ChevronRight, Trophy, Users, Database, 
+  ChevronLeft, ChevronRight, Database, 
   Cpu, Monitor, Target, Lightbulb, Brain, Zap,
-  CheckCircle, MessageSquare, Search,
-  FileText, BarChart, GitBranch, Code, Layers,
+  CheckCircle,  Search,
+  Code,
   Globe, Maximize2, Minimize2,
-  Menu, X, Play, Pause, Share2, HelpCircle,
-  Eye, EyeOff, Target as TargetIcon, Calendar
+  Menu, X, Play, Pause, HelpCircle,
+  Eye, EyeOff
 } from 'lucide-react';
 
 export default function App() {
@@ -61,7 +61,7 @@ export default function App() {
     }
   };
 
-  const goToSlide = (index) => {
+  const goToSlide = (index: number) => {
     setCurrentSlide(index);
     setSidebarOpen(false);
   };
@@ -86,7 +86,7 @@ export default function App() {
 
   // Auto-play logic
   useEffect(() => {
-    let interval;
+    let interval: ReturnType<typeof setInterval>;
     if (autoPlay) {
       interval = setInterval(() => {
         nextSlide();
@@ -97,7 +97,7 @@ export default function App() {
 
   // Keyboard shortcuts
   useEffect(() => {
-    const handleKeyPress = (e) => {
+    const handleKeyPress = (e: KeyboardEvent) => {
       switch(e.key) {
         case 'ArrowRight':
         case ' ':
@@ -416,7 +416,7 @@ export default function App() {
         </div>
       )}
 
-      <style jsx>{`
+      <style>{`
         @keyframes slideIn {
           from { 
             opacity: 0; 
